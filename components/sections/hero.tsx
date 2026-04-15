@@ -75,18 +75,23 @@ export function Hero() {
           {/* Title */}
           <motion.h1 
             variants={fadeInUp}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight leading-[0.95]"
+            className="tracking-tight leading-[0.9]"
           >
-            <span className="block text-white">Letras 3D y</span>
-            <span className="block text-white">Anuncios Luminosos</span>
-            <span className="block text-white/50">que hacen visible</span>
-            <span className="block text-white">tu marca</span>
+            <span className="block font-[family-name:var(--font-syne)] text-[clamp(5rem,20vw,14rem)] font-extrabold text-white tracking-[-0.04em] leading-[0.85]">
+              ARAN
+            </span>
+            <span className="block font-[family-name:var(--font-space)] text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light text-white/60 tracking-[0.2em] uppercase mt-2">
+              Anuncios Reynosa
+            </span>
+            <span className="block font-[family-name:var(--font-space)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium text-white mt-8">
+              Letras 3D y Anuncios Luminosos
+            </span>
           </motion.h1>
 
           {/* Subtitle */}
           <motion.p
             variants={fadeInUp}
-            className="mt-8 text-base sm:text-lg text-white/50 max-w-2xl mx-auto leading-relaxed"
+            className="mt-6 text-base sm:text-lg font-[family-name:var(--font-space)] font-light text-white/50 max-w-2xl mx-auto leading-relaxed"
           >
             Diseñamos, fabricamos e instalamos anuncios para exteriores e interiores 
             que resisten sol, lluvia y trabajan 24/7 con iluminacion LED de alta eficiencia.

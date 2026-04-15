@@ -1,12 +1,20 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Space_Grotesk, Syne } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const inter = Inter({ 
+const spaceGrotesk = Space_Grotesk({ 
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-space',
   display: 'swap',
+  weight: ['300', '400', '500', '600', '700'],
+})
+
+const syne = Syne({ 
+  subsets: ['latin'],
+  variable: '--font-syne',
+  display: 'swap',
+  weight: ['400', '500', '600', '700', '800'],
 })
 
 export const metadata: Metadata = {
@@ -34,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={`${inter.variable} bg-black`} data-scroll-behavior="smooth">
+    <html lang="es" className={`${spaceGrotesk.variable} ${syne.variable} bg-black`} data-scroll-behavior="smooth">
       <head>
         <script
           type="application/ld+json"
