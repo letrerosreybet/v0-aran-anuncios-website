@@ -34,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={`${inter.variable} bg-black`}>
+    <html lang="es" className={`${inter.variable} bg-black`} data-scroll-behavior="smooth">
       <head>
         <script
           type="application/ld+json"
