@@ -44,11 +44,11 @@ export function Services() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="text-xs uppercase tracking-widest text-white/50">Nuestros Servicios</span>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+          <span className="font-[family-name:var(--font-space)] text-xs uppercase tracking-widest text-white/50">Nuestros Servicios</span>
+          <h2 className="mt-4 font-[family-name:var(--font-syne)] text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
             Tipos de anuncios que fabricamos
           </h2>
-          <p className="mt-4 text-white/50 max-w-2xl mx-auto">
+          <p className="mt-4 font-[family-name:var(--font-space)] text-white/50 max-w-2xl mx-auto">
             Cada proyecto es unico. Ofrecemos soluciones personalizadas para que tu negocio destaque de dia y de noche.
           </p>
         </motion.div>
@@ -75,7 +75,7 @@ export function Services() {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl font-semibold text-white mb-2">
+                <h3 className="font-[family-name:var(--font-syne)] text-xl font-semibold text-white mb-2">
                   {service.title}
                 </h3>
 
@@ -83,7 +83,7 @@ export function Services() {
                 <div className="w-8 h-px bg-white/20 mb-4" />
 
                 {/* Description */}
-                <p className="text-sm text-white/50 leading-relaxed mb-6">
+                <p className="font-[family-name:var(--font-space)] text-sm text-white/50 leading-relaxed mb-6">
                   {service.description}
                 </p>
 

@@ -62,11 +62,11 @@ export function Process() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="text-xs uppercase tracking-widest text-white/50">Nuestro Proceso</span>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+          <span className="font-[family-name:var(--font-space)] text-xs uppercase tracking-widest text-white/50">Nuestro Proceso</span>
+          <h2 className="mt-4 font-[family-name:var(--font-syne)] text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
             Como trabajamos
           </h2>
-          <p className="mt-4 text-white/50 max-w-2xl mx-auto">
+          <p className="mt-4 font-[family-name:var(--font-space)] text-white/50 max-w-2xl mx-auto">
             De la idea a la instalacion, paso a paso con total transparencia.
           </p>
         </motion.div>
@@ -99,9 +99,9 @@ export function Process() {
                 </div>
 
                 {/* Content */}
-                <h3 className="text-lg font-semibold text-white">{step.title}</h3>
-                <span className="text-xs text-white/40 uppercase tracking-wider">{step.subtitle}</span>
-                <p className="mt-3 text-sm text-white/50 leading-relaxed">
+                <h3 className="font-[family-name:var(--font-syne)] text-lg font-semibold text-white">{step.title}</h3>
+                <span className="font-[family-name:var(--font-space)] text-xs text-white/40 uppercase tracking-wider">{step.subtitle}</span>
+                <p className="mt-3 font-[family-name:var(--font-space)] text-sm text-white/50 leading-relaxed">
                   {step.description}
                 </p>
               </motion.div>

@@ -60,19 +60,19 @@ export function WhyUs() {
           >
             <motion.span 
               variants={fadeInUp}
-              className="text-xs uppercase tracking-widest text-white/50"
+              className="font-[family-name:var(--font-space)] text-xs uppercase tracking-widest text-white/50"
             >
               Por que elegirnos
             </motion.span>
             <motion.h2 
               variants={fadeInUp}
-              className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight"
+              className="mt-4 font-[family-name:var(--font-syne)] text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight"
             >
               Por que elegir ARAN ANUNCIOS?
             </motion.h2>
             <motion.p 
               variants={fadeInUp}
-              className="mt-4 text-white/50 max-w-lg"
+              className="mt-4 font-[family-name:var(--font-space)] text-white/50 max-w-lg"
             >
               Mas de 10 años de experiencia nos respaldan. Nos enfocamos en durabilidad, 
               visibilidad y personalizacion total para tu negocio.
@@ -93,8 +93,8 @@ export function WhyUs() {
                     <Check className="w-3.5 h-3.5 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-medium text-white">{advantage.title}</h4>
-                    <p className="text-sm text-white/50">{advantage.description}</p>
+                    <h4 className="font-[family-name:var(--font-syne)] font-medium text-white">{advantage.title}</h4>
+                    <p className="font-[family-name:var(--font-space)] text-sm text-white/50">{advantage.description}</p>
                   </div>
                 </motion.div>
               ))}
@@ -130,7 +130,7 @@ export function WhyUs() {
                 </div>
 
                 {/* Quote text */}
-                <blockquote className="text-xl lg:text-2xl font-medium text-white leading-relaxed mb-8">
+                <blockquote className="font-[family-name:var(--font-space)] text-xl lg:text-2xl font-medium text-white leading-relaxed mb-8">
                   &ldquo;Desde que instalamos el nuevo letrero con ARAN, nuestra fachada se volvio 
                   un punto de referencia en Reynosa. Las visitas aumentaron notablemente.&rdquo;
                 </blockquote>
@@ -141,8 +141,8 @@ export function WhyUs() {
                     <span className="text-lg font-bold text-white">CE</span>
                   </div>
                   <div>
-                    <p className="font-semibold text-white">Cafeteria La Esquina</p>
-                    <p className="text-sm text-white/50">Reynosa, Tamaulipas</p>
+                    <p className="font-[family-name:var(--font-syne)] font-semibold text-white">Cafeteria La Esquina</p>
+                    <p className="font-[family-name:var(--font-space)] text-sm text-white/50">Reynosa, Tamaulipas</p>
                   </div>
                 </div>
               </div>

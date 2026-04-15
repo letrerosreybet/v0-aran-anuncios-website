@@ -25,11 +25,11 @@ export function Portfolio() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <span className="text-xs uppercase tracking-widest text-white/50">Portafolio</span>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+          <span className="font-[family-name:var(--font-space)] text-xs uppercase tracking-widest text-white/50">Portafolio</span>
+          <h2 className="mt-4 font-[family-name:var(--font-syne)] text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
             Nuestros proyectos
           </h2>
-          <p className="mt-4 text-white/50 max-w-2xl mx-auto">
+          <p className="mt-4 font-[family-name:var(--font-space)] text-white/50 max-w-2xl mx-auto">
             Conoce algunos de los mas de 500 proyectos que hemos instalado en Reynosa y alrededores.
           </p>
         </motion.div>
@@ -94,7 +94,7 @@ export function Portfolio() {
                       <span className="inline-block px-2 py-1 text-xs rounded-full bg-white/20 text-white/90">
                         {item.type}
                       </span>
-                      <h3 className="text-lg font-semibold text-white">{item.name}</h3>
+                      <h3 className="font-[family-name:var(--font-syne)] text-lg font-semibold text-white">{item.name}</h3>
                     </motion.div>
                   </div>
                   
@@ -150,8 +150,8 @@ export function Portfolio() {
                 <span className="inline-block px-3 py-1.5 text-xs rounded-full bg-white/10 text-white/80 mb-2">
                   {selectedImage.type}
                 </span>
-                <h3 className="text-2xl font-semibold text-white">{selectedImage.name}</h3>
-                <p className="text-white/50 mt-1">{selectedImage.description}</p>
+                <h3 className="font-[family-name:var(--font-syne)] text-2xl font-semibold text-white">{selectedImage.name}</h3>
+                <p className="font-[family-name:var(--font-space)] text-white/50 mt-1">{selectedImage.description}</p>
               </div>
             </motion.div>
           </motion.div>

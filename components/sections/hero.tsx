@@ -77,13 +77,13 @@ export function Hero() {
             variants={fadeInUp}
             className="tracking-tight leading-[0.9]"
           >
-            <span className="block font-[family-name:var(--font-syne)] text-[clamp(5rem,20vw,14rem)] font-extrabold text-white tracking-[-0.04em] leading-[0.85]">
+            <span className="block font-[family-name:var(--font-syne)] text-6xl sm:text-7xl md:text-8xl font-extrabold text-white tracking-[-0.03em] leading-[0.9]">
               ARAN
             </span>
-            <span className="block font-[family-name:var(--font-space)] text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light text-white/60 tracking-[0.2em] uppercase mt-2">
+            <span className="block font-[family-name:var(--font-space)] text-sm sm:text-base md:text-lg font-light text-white/50 tracking-[0.25em] uppercase mt-3">
               Anuncios Reynosa
             </span>
-            <span className="block font-[family-name:var(--font-space)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium text-white mt-8">
+            <span className="block font-[family-name:var(--font-syne)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold text-white mt-8">
               Letras 3D y Anuncios Luminosos
             </span>
           </motion.h1>
@@ -108,7 +108,7 @@ export function Hero() {
                 className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10"
               >
                 <feature.icon className="w-4 h-4 text-white/60" />
-                <span className="text-sm text-white/70">{feature.label}</span>
+                <span className="text-sm font-[family-name:var(--font-space)] text-white/70">{feature.label}</span>
               </div>
             ))}
           </motion.div>

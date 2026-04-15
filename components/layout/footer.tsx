@@ -17,10 +17,10 @@ export function Footer() {
           {/* Logo & Description */}
           <div className="lg:col-span-1">
             <Link href="/" className="inline-block">
-              <span className="text-2xl font-bold tracking-tight text-white">ARAN</span>
-              <span className="block text-xs text-white/50 tracking-widest uppercase">Anuncios Reynosa</span>
+              <span className="font-[family-name:var(--font-syne)] text-2xl font-bold tracking-tight text-white">ARAN</span>
+              <span className="block font-[family-name:var(--font-space)] text-xs text-white/50 tracking-widest uppercase">Anuncios Reynosa</span>
             </Link>
-            <p className="mt-4 text-sm text-white/60 leading-relaxed">
+            <p className="mt-4 font-[family-name:var(--font-space)] text-sm text-white/60 leading-relaxed">
               Especialistas en letras 3D luminosas y anuncios para exteriores en Reynosa, Tamaulipas.
             </p>
             <div className="flex items-center gap-4 mt-6">
@@ -47,7 +47,7 @@ export function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Servicios</h4>
+            <h4 className="font-[family-name:var(--font-syne)] text-sm font-semibold text-white uppercase tracking-wider mb-4">Servicios</h4>
             <ul className="space-y-3">
               {services.slice(0, 5).map((service) => (
                 <li key={service.id}>
@@ -64,7 +64,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Contacto</h4>
+            <h4 className="font-[family-name:var(--font-syne)] text-sm font-semibold text-white uppercase tracking-wider mb-4">Contacto</h4>
             <ul className="space-y-4">
               <li>
                 <a
@@ -93,7 +93,7 @@ export function Footer() {
 
           {/* Hours */}
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Horarios</h4>
+            <h4 className="font-[family-name:var(--font-syne)] text-sm font-semibold text-white uppercase tracking-wider mb-4">Horarios</h4>
             <ul className="space-y-3">
               {Object.entries(contactData.hours).map(([day, hours]) => (
                 <li key={day} className="flex items-center justify-between text-sm">

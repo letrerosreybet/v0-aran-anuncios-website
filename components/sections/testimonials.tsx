@@ -40,8 +40,8 @@ export function Testimonials() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="text-xs uppercase tracking-widest text-white/50">Testimonios</span>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+          <span className="font-[family-name:var(--font-space)] text-xs uppercase tracking-widest text-white/50">Testimonios</span>
+          <h2 className="mt-4 font-[family-name:var(--font-syne)] text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
             Lo que dicen nuestros clientes
           </h2>
         </motion.div>
@@ -75,7 +75,7 @@ export function Testimonials() {
               </div>
 
               {/* Quote */}
-              <blockquote className="text-xl lg:text-2xl text-white leading-relaxed mb-8">
+              <blockquote className="font-[family-name:var(--font-space)] text-xl lg:text-2xl text-white leading-relaxed mb-8">
                 &ldquo;{testimonials[current].quote}&rdquo;
               </blockquote>
 

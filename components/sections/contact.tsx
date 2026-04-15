@@ -73,11 +73,11 @@ export function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="text-xs uppercase tracking-widest text-white/50">Contacto</span>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+          <span className="font-[family-name:var(--font-space)] text-xs uppercase tracking-widest text-white/50">Contacto</span>
+          <h2 className="mt-4 font-[family-name:var(--font-syne)] text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
             Cotiza tu anuncio luminoso
           </h2>
-          <p className="mt-4 text-white/50 max-w-2xl mx-auto">
+          <p className="mt-4 font-[family-name:var(--font-space)] text-white/50 max-w-2xl mx-auto">
             Respuesta en menos de 48 horas. Sin compromiso.
           </p>
         </motion.div>
