@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, MessageCircle, Sparkles, Zap, Palette } from 'lucide-react'
 import { contactData } from '@/data/contact'
+import { AnimatedBackground } from '@/components/ui/animated-background'
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
