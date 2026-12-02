@@ -1,35 +1,47 @@
-# v0-aran-anuncios-website
+# ADSAYA — Anuncios Luminosos
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
+Sitio web oficial de **ADSAYA**, especialistas en letras 3D luminosas, cajas de luz, neón LED y señalización corporativa en Reynosa, Tamaulipas.
 
-## Built with v0
+Construido con [Next.js 16](https://nextjs.org), React 19, Tailwind CSS v4 y Framer Motion.
 
-This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo. Every merge to `main` will automatically deploy.
-
-[Continue working on v0 →](https://v0.app/chat/projects/prj_aCmd6OBDbIKvHYvunufoKErKKJ2i)
-
-## Getting Started
-
-First, run the development server:
+## Desarrollo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000) para ver el sitio.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Panel de administración
 
-## Learn More
+- URL: [http://localhost:3000/admin](http://localhost:3000/admin)
+- Usuario: `admin`
+- Contraseña inicial: `adsaya2026` (cámbiala en **Ajustes → Seguridad**)
 
-To learn more, take a look at the following resources:
+Desde el panel puedes editar:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
+- Marca, logo y textos de la portada
+- Servicios, portafolio, precios y testimonios
+- Datos de contacto, horarios y mapa
+- Bandeja de mensajes recibidos desde el formulario
+- Apariencia (color de acento y efectos)
+- Respaldo: exportar/importar el contenido en JSON y exportar mensajes en CSV
 
-<a href="https://v0.app/chat/api/kiro/clone/letrerosreybet/v0-aran-anuncios-website" alt="Open in Kiro"><img src="https://pdgvvgmkdvyeydso.public.blob.vercel-storage.com/open%20in%20kiro.svg?sanitize=true" /></a>
+> **Importante:** el panel guarda los cambios en el almacenamiento del navegador (`localStorage`), por lo que las ediciones se ven solo en ese dispositivo. Para publicarlas a todos los visitantes, exporta el JSON y actualiza el contenido del proyecto, o sube las imágenes a `public/proyectos`.
+
+## Estructura
+
+- `lib/site-data.ts` — contenido editable y datos por defecto (fuente única de verdad)
+- `components/providers/site-data-provider.tsx` — estado global, mensajes y contraseña
+- `app/admin/page.tsx` — panel de administración
+- `components/sections/` — secciones de la página
+- `public/proyectos/` — fotografías reales de proyectos
+- `public/adsaya-logo.png` — logotipo oficial
+
+## Producción
+
+```bash
+pnpm build
+pnpm start
+```

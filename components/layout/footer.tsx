@@ -1,60 +1,120 @@
 "use client"
 
-import Link from 'next/link'
-import { Instagram, Facebook, Phone, Mail, MapPin, Clock } from 'lucide-react'
-import { contactData } from '@/data/contact'
-import { services } from '@/data/services'
+import Link from "next/link"
+import Image from "next/image"
+import { motion } from "framer-motion"
+import {
+  ArrowRight,
+  ArrowUp,
+  Clock,
+  Facebook,
+  Instagram,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from "lucide-react"
+import { useSiteData } from "@/components/providers/site-data-provider"
 
 export function Footer() {
+  const { data } = useSiteData()
   const currentYear = new Date().getFullYear()
   const currentDay = new Date().getDay()
-  const isOpen = currentDay >= 1 && currentDay <= 5 ? true : currentDay === 6 ? true : false
+  const currentHour = new Date().getHours()
+  const isWeekday = currentDay >= 1 && currentDay <= 5 && currentHour >= 9 && currentHour < 19
+  const isSaturday = currentDay === 6 && currentHour >= 10 && currentHour < 14
+  const isOpen = isWeekday || isSaturday
+
+  const whatsappUrl = `https://wa.me/${data.brand.whatsapp}?text=${encodeURIComponent(
+    data.brand.whatsappMessage,
+  )}`
 
   return (
-    <footer className="bg-black border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Logo & Description */}
-          <div className="lg:col-span-1">
-            <Link href="/" className="inline-block">
-              <span className="font-[family-name:var(--font-syne)] text-2xl font-bold tracking-tight text-white">ARAN</span>
-              <span className="block font-[family-name:var(--font-space)] text-xs text-white/50 tracking-widest uppercase">Anuncios Reynosa</span>
-            </Link>
-            <p className="mt-4 font-[family-name:var(--font-space)] text-sm text-white/60 leading-relaxed">
-              Especialistas en letras 3D luminosas y anuncios para exteriores en Reynosa, Tamaulipas.
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#050505]">
+      <div className="pointer-events-none absolute -bottom-52 left-1/2 h-[420px] w-[780px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,var(--accent-1),transparent_65%)] opacity-[0.08] blur-3xl" />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-6 border-b border-white/10 py-10 md:flex-row md:items-center">
+          <div>
+            <p className="font-[family-name:var(--font-space)] text-xs uppercase tracking-[0.24em] text-white/40">
+              ¿Listo para destacar?
             </p>
-            <div className="flex items-center gap-4 mt-6">
+            <h2 className="mt-2 font-[family-name:var(--font-syne)] text-2xl font-semibold text-white sm:text-3xl">
+              Hagamos que tu marca brille.
+            </h2>
+          </div>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-2)]"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Cotizar mi proyecto
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 gap-12 py-14 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Link href="/" className="inline-flex" aria-label={data.brand.name}>
+              <Image
+                src={data.brand.logo}
+                alt={data.brand.name}
+                width={1800}
+                height={734}
+                className="h-11 w-auto object-contain drop-shadow-[0_0_16px_rgba(255,255,255,0.12)]"
+              />
+            </Link>
+            <p className="mt-4 max-w-xs font-[family-name:var(--font-space)] text-sm leading-relaxed text-white/48">
+              {data.brand.description}
+            </p>
+
+            <div className="mt-6 flex items-center gap-3">
+              {data.brand.instagram ? (
+                <a
+                  href={data.brand.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/55 transition-all hover:-translate-y-0.5 hover:border-[var(--accent-1)]/40 hover:text-white"
+                  aria-label="Instagram"
+                >
+                  <Instagram className="h-4 w-4" />
+                </a>
+              ) : null}
+              {data.brand.facebook ? (
+                <a
+                  href={data.brand.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/55 transition-all hover:-translate-y-0.5 hover:border-[var(--accent-1)]/40 hover:text-white"
+                  aria-label="Facebook"
+                >
+                  <Facebook className="h-4 w-4" />
+                </a>
+              ) : null}
               <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-all"
-                aria-label="Instagram"
+                href={`tel:${data.brand.phone.replace(/\s/g, "")}`}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/55 transition-all hover:-translate-y-0.5 hover:border-[var(--accent-1)]/40 hover:text-white"
+                aria-label="Llamar"
               >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-all"
-                aria-label="Facebook"
-              >
-                <Facebook className="w-4 h-4" />
+                <Phone className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          {/* Services */}
           <div>
-            <h4 className="font-[family-name:var(--font-syne)] text-sm font-semibold text-white uppercase tracking-wider mb-4">Servicios</h4>
-            <ul className="space-y-3">
-              {services.slice(0, 5).map((service) => (
+            <h4 className="font-[family-name:var(--font-syne)] text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
+              Servicios
+            </h4>
+            <ul className="mt-5 space-y-3">
+              {data.services.slice(0, 5).map((service) => (
                 <li key={service.id}>
                   <Link
                     href="#servicios"
-                    className="text-sm text-white/60 hover:text-white transition-colors"
+                    className="group inline-flex items-center gap-1.5 text-sm text-white/45 transition-colors hover:text-white"
                   >
+                    <span className="h-px w-0 bg-[var(--accent-2)] transition-all group-hover:w-3" />
                     {service.title}
                   </Link>
                 </li>
@@ -62,72 +122,101 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
-            <h4 className="font-[family-name:var(--font-syne)] text-sm font-semibold text-white uppercase tracking-wider mb-4">Contacto</h4>
-            <ul className="space-y-4">
+            <h4 className="font-[family-name:var(--font-syne)] text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
+              Contacto
+            </h4>
+            <ul className="mt-5 space-y-4">
               <li>
                 <a
-                  href={`tel:${contactData.phone.replace(/\s/g, '')}`}
-                  className="flex items-center gap-3 text-sm text-white/60 hover:text-white transition-colors"
+                  href={`tel:${data.brand.phone.replace(/\s/g, "")}`}
+                  className="flex items-center gap-3 text-sm text-white/45 transition-colors hover:text-white"
                 >
-                  <Phone className="w-4 h-4" />
-                  {contactData.phone}
+                  <Phone className="h-4 w-4 text-white/35" />
+                  {data.brand.phone}
                 </a>
               </li>
               <li>
                 <a
-                  href={`mailto:${contactData.email}`}
-                  className="flex items-center gap-3 text-sm text-white/60 hover:text-white transition-colors"
+                  href={`mailto:${data.brand.email}`}
+                  className="flex items-center gap-3 text-sm text-white/45 transition-colors hover:text-white"
                 >
-                  <Mail className="w-4 h-4" />
-                  {contactData.email}
+                  <Mail className="h-4 w-4 text-white/35" />
+                  {data.brand.email}
                 </a>
               </li>
-              <li className="flex items-start gap-3 text-sm text-white/60">
-                <MapPin className="w-4 h-4 mt-0.5 shrink-0" />
-                <span>{contactData.address}</span>
+              <li className="flex items-start gap-3 text-sm text-white/45">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white/35" />
+                <span>{data.brand.address}</span>
+              </li>
+              <li>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-white/45 transition-colors hover:text-[#25D366]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  WhatsApp directo
+                </a>
               </li>
             </ul>
           </div>
 
-          {/* Hours */}
           <div>
-            <h4 className="font-[family-name:var(--font-syne)] text-sm font-semibold text-white uppercase tracking-wider mb-4">Horarios</h4>
-            <ul className="space-y-3">
-              {Object.entries(contactData.hours).map(([day, hours]) => (
+            <h4 className="font-[family-name:var(--font-syne)] text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
+              Horarios
+            </h4>
+            <ul className="mt-5 space-y-3">
+              {Object.entries(data.brand.hours).map(([day, hours]) => (
                 <li key={day} className="flex items-center justify-between text-sm">
-                  <span className="text-white/60">{day}</span>
-                  <span className="text-white/80">{hours}</span>
+                  <span className="text-white/45">{day}</span>
+                  <span className="text-white/75">{hours}</span>
                 </li>
               ))}
             </ul>
-            <div className="mt-4">
-              <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium ${
-                isOpen 
-                  ? 'bg-green-500/10 text-green-400 border border-green-500/20' 
-                  : 'bg-red-500/10 text-red-400 border border-red-500/20'
-              }`}>
-                <Clock className="w-3 h-3" />
-                {isOpen ? 'Abierto ahora' : 'Cerrado'}
+            <div className="mt-5">
+              <span
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium ${
+                  isOpen
+                    ? "border-green-500/20 bg-green-500/10 text-green-400"
+                    : "border-white/10 bg-white/5 text-white/45"
+                }`}
+              >
+                <Clock className="h-3 w-3" />
+                {isOpen ? "Abierto ahora" : "Cerrado ahora"}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-white/10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-white/40">
-              &copy; {currentYear} ARAN ANUNCIOS REYNOSA. Todos los derechos reservados.
+        <div className="relative border-t border-white/10 py-6">
+          <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+            <p className="text-center text-xs text-white/35 md:text-left">
+              &copy; {currentYear} {data.brand.name} Anuncios Luminosos. Todos los derechos
+              reservados.
             </p>
-            <div className="flex items-center gap-6">
-              <Link href="#" className="text-sm text-white/40 hover:text-white/70 transition-colors">
+            <div className="flex items-center gap-5">
+              <Link href="#" className="text-xs text-white/35 transition-colors hover:text-white/70">
                 Aviso de privacidad
               </Link>
-              <Link href="#" className="text-sm text-white/40 hover:text-white/70 transition-colors">
-                Terminos
+              <Link href="#" className="text-xs text-white/35 transition-colors hover:text-white/70">
+                Términos
               </Link>
+              <Link
+                href="/admin"
+                className="text-xs text-white/35 transition-colors hover:text-white/70"
+              >
+                Admin
+              </Link>
+              <motion.button
+                whileHover={{ y: -2 }}
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/50 transition-colors hover:text-white"
+                aria-label="Volver arriba"
+              >
+                <ArrowUp className="h-4 w-4" />
+              </motion.button>
             </div>
           </div>
         </div>

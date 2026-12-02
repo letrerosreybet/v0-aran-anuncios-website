@@ -1,38 +1,78 @@
-import type { Metadata, Viewport } from 'next'
-import { Space_Grotesk, Syne } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import './globals.css'
+import type { Metadata, Viewport } from "next"
+import { Space_Grotesk, Syne } from "next/font/google"
+import { Analytics } from "@vercel/analytics/next"
+import { SiteDataProvider } from "@/components/providers/site-data-provider"
+import { defaultSiteData } from "@/lib/site-data"
+import "./globals.css"
 
-const spaceGrotesk = Space_Grotesk({ 
-  subsets: ['latin'],
-  variable: '--font-space',
-  display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space",
+  display: "swap",
+  weight: ["300", "400", "500", "600", "700"],
 })
 
-const syne = Syne({ 
-  subsets: ['latin'],
-  variable: '--font-syne',
-  display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
+const syne = Syne({
+  subsets: ["latin"],
+  variable: "--font-syne",
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
 })
+
+const siteName = `${defaultSiteData.brand.name} | Anuncios Luminosos en Reynosa`
 
 export const metadata: Metadata = {
-  title: 'ARAN ANUNCIOS REYNOSA | Letras 3D y Anuncios Luminosos',
-  description: 'Fabricacion e instalacion de letras 3D luminosas, cajas de luz, neon LED y senalizacion corporativa en Reynosa, Tamaulipas. +500 proyectos. Cotizacion gratis.',
-  keywords: 'letras 3D luminosas Reynosa, anuncios exteriores Reynosa, letreros LED Reynosa, cajas de luz Tamaulipas, neon LED Reynosa, senalizacion corporativa Reynosa',
-  authors: [{ name: 'ARAN ANUNCIOS REYNOSA' }],
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://adsaya.mx",
+  ),
+  title: {
+    default: siteName,
+    template: `%s | ${defaultSiteData.brand.name}`,
+  },
+  description:
+    "Diseño, fabricación e instalación de letras 3D luminosas, cajas de luz, neón LED y señalización corporativa en Reynosa, Tamaulipas. Cotización gratis.",
+  keywords:
+    "letras 3D luminosas Reynosa, anuncios luminosos Reynosa, letreros LED Reynosa, cajas de luz Tamaulipas, neón LED Reynosa, señalización corporativa Reynosa, ADSAYA",
+  authors: [{ name: defaultSiteData.brand.name }],
+  creator: defaultSiteData.brand.name,
+  icons: {
+    icon: [
+      { url: "/adsaya-icon.png", sizes: "512x512", type: "image/png" },
+      { url: "/adsaya-icon.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/adsaya-icon.png",
+  },
   openGraph: {
-    title: 'ARAN ANUNCIOS REYNOSA',
-    description: 'Letras 3D y anuncios luminosos en Reynosa, Tamaulipas',
-    type: 'website',
-    locale: 'es_MX',
+    title: siteName,
+    description: "Letras 3D, cajas de luz y neón LED en Reynosa, Tamaulipas.",
+    type: "website",
+    locale: "es_MX",
+    siteName: defaultSiteData.brand.name,
+    images: [
+      {
+        url: "/adsaya-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "ADSAYA Anuncios Luminosos",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteName,
+    description: "Letras 3D, cajas de luz y neón LED en Reynosa, Tamaulipas.",
+    images: ["/adsaya-og.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#000000',
-  width: 'device-width',
+  themeColor: "#050505",
+  width: "device-width",
   initialScale: 1,
 }
 
@@ -42,7 +82,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={`${spaceGrotesk.variable} ${syne.variable} bg-black`} data-scroll-behavior="smooth">
+    <html
+      lang="es"
+      className={`${spaceGrotesk.variable} ${syne.variable} bg-[#050505]`}
+      data-scroll-behavior="smooth"
+    >
       <head>
         <script
           type="application/ld+json"
@@ -50,35 +94,39 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "LocalBusiness",
-              "name": "ARAN ANUNCIOS REYNOSA",
-              "description": "Especialistas en letras 3D luminosas y anuncios exteriores en Reynosa",
-              "address": {
+              name: "ADSAYA Anuncios Luminosos",
+              description:
+                "Especialistas en letras 3D luminosas, cajas de luz y anuncios exteriores en Reynosa, Tamaulipas.",
+              telephone: defaultSiteData.brand.phone,
+              email: defaultSiteData.brand.email,
+              address: {
                 "@type": "PostalAddress",
-                "addressLocality": "Reynosa",
-                "addressRegion": "Tamaulipas",
-                "addressCountry": "MX"
+                addressLocality: "Reynosa",
+                addressRegion: "Tamaulipas",
+                addressCountry: "MX",
               },
-              "openingHoursSpecification": [
+              areaServed: "Reynosa, Tamaulipas y alrededores",
+              openingHoursSpecification: [
                 {
                   "@type": "OpeningHoursSpecification",
-                  "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                  "opens": "09:00",
-                  "closes": "19:00"
+                  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                  opens: "09:00",
+                  closes: "19:00",
                 },
                 {
                   "@type": "OpeningHoursSpecification",
-                  "dayOfWeek": "Saturday",
-                  "opens": "10:00",
-                  "closes": "14:00"
-                }
-              ]
-            })
+                  dayOfWeek: "Saturday",
+                  opens: "10:00",
+                  closes: "14:00",
+                },
+              ],
+            }),
           }}
         />
       </head>
-      <body className="font-sans antialiased bg-black text-white">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+      <body className="font-sans antialiased bg-[#050505] text-white">
+        <SiteDataProvider>{children}</SiteDataProvider>
+        {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
   )

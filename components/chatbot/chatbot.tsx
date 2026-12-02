@@ -1,160 +1,217 @@
 "use client"
 
-import { useState, useRef, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { X, Send, Bot } from 'lucide-react'
+import { useEffect, useRef, useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
+import { Bot, Send, Sparkles, X } from "lucide-react"
+import { useSiteData } from "@/components/providers/site-data-provider"
 
-interface Message {
-  id: number
-  role: 'bot' | 'user'
+type ChatMessage = {
+  id: string
+  role: "bot" | "user"
   content: string
 }
 
 export function Chatbot() {
+  const { data } = useSiteData()
   const [isOpen, setIsOpen] = useState(false)
-  const [messages, setMessages] = useState<Message[]>([])
-  const [input, setInput] = useState('')
+  const [messages, setMessages] = useState<ChatMessage[]>([])
+  const [input, setInput] = useState("")
   const [isTyping, setIsTyping] = useState(false)
   const [step, setStep] = useState(0)
-  const [data, setData] = useState<Record<string, string>>({})
+  const [form, setForm] = useState<Record<string, string>>({})
   const endRef = useRef<HTMLDivElement>(null)
 
-  const scroll = () => endRef.current?.scrollIntoView({ behavior: 'smooth' })
-
-  useEffect(() => { scroll() }, [messages])
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" })
+  }, [messages, isTyping])
 
   const bot = (text: string) => {
-    setMessages(prev => [...prev, { id: Date.now(), role: 'bot', content: text }])
+    setMessages((previous) => [
+      ...previous,
+      { id: `${Date.now()}-${Math.random()}`, role: "bot", content: text },
+    ])
   }
 
   const simulate = (text: string) => {
     setIsTyping(true)
-    setTimeout(() => {
+    window.setTimeout(() => {
       bot(text)
       setIsTyping(false)
-    }, 700 + Math.random() * 800)
+    }, 650 + Math.random() * 600)
   }
 
   useEffect(() => {
     if (isOpen && messages.length === 0) {
-      simulate("Hola, soy el asistente de ARAN Anuncios")
-      setTimeout(() => simulate("Te ayudo a cotizar rapido. Como te llamas?"), 1200)
+      simulate(`Hola, soy el asistente de ${data.brand.name}`)
+      window.setTimeout(
+        () => simulate("Te ayudo a cotizar rápido. ¿Cómo te llamas?"),
+        1100,
+      )
     }
+    // Only greet once when the chat is first opened.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen])
 
   const flow = (value: string) => {
     switch (step) {
       case 0:
-        setData(p => ({ ...p, nombre: value }))
-        simulate(`Mucho gusto ${value}! Que tipo de negocio tienes?`)
+        setForm((previous) => ({ ...previous, nombre: value }))
+        simulate(`Mucho gusto, ${value}. ¿Qué tipo de negocio tienes?`)
         break
       case 1:
-        setData(p => ({ ...p, negocio: value }))
-        simulate("Perfecto. Que tipo de anuncio buscas? (3D, neon, caja de luz, etc)")
+        setForm((previous) => ({ ...previous, negocio: value }))
+        simulate("Perfecto. ¿Qué tipo de anuncio buscas? (3D, neón, caja de luz, etc.)")
         break
       case 2:
-        setData(p => ({ ...p, anuncio: value }))
-        simulate("De que tamano aproximado lo necesitas?")
+        setForm((previous) => ({ ...previous, anuncio: value }))
+        simulate("¿De qué tamaño aproximado lo necesitas?")
         break
       case 3:
-        setData(p => ({ ...p, tamano: value }))
-        simulate("Ultimo paso: En que ciudad o zona seria la instalacion?")
+        setForm((previous) => ({ ...previous, tamano: value }))
+        simulate("Último paso: ¿en qué ciudad o zona sería la instalación?")
         break
-      case 4:
-        const finalData = { ...data, ubicacion: value }
-        setData(finalData)
-
-        const resumen = `Perfecto ${finalData.nombre}!\n\nResumen:\n- Negocio: ${finalData.negocio}\n- Anuncio: ${finalData.anuncio}\n- Tamano: ${finalData.tamano}\n- Ubicacion: ${value}\n\nTe mando a WhatsApp para darte precio exacto.`
-        simulate(resumen)
-
-        setTimeout(() => {
-          const msg = `Hola, soy ${finalData.nombre}.\nNegocio: ${finalData.negocio}\nAnuncio: ${finalData.anuncio}\nTamano: ${finalData.tamano}\nUbicacion: ${value}`
-          window.open(`https://wa.me/528994200621?text=${encodeURIComponent(msg)}`, '_blank')
-        }, 3000)
+      case 4: {
+        const finalData: Record<string, string> = { ...form, ubicacion: value }
+        setForm(finalData)
+        simulate(
+          `Perfecto, ${finalData.nombre}. Ya tengo tu resumen. Te mando a WhatsApp para darte un precio exacto.`,
+        )
+        window.setTimeout(() => {
+          const msg = `Hola, soy ${finalData.nombre}.
+Negocio: ${finalData.negocio}
+Anuncio: ${finalData.anuncio}
+Tamaño: ${finalData.tamano}
+Ubicación: ${value}`
+          window.open(
+            `https://wa.me/${data.brand.whatsapp}?text=${encodeURIComponent(msg)}`,
+            "_blank",
+          )
+        }, 1900)
         break
+      }
     }
-    setStep(s => s + 1)
+    setStep((previous) => previous + 1)
   }
 
   const send = () => {
-    const val = input.trim()
-    if (!val) return
-    setMessages(prev => [...prev, { id: Date.now(), role: 'user', content: val }])
-    setInput('')
-    setTimeout(() => flow(val), 100)
+    const value = input.trim()
+    if (!value) return
+    setMessages((previous) => [
+      ...previous,
+      { id: `${Date.now()}-${Math.random()}`, role: "user", content: value },
+    ])
+    setInput("")
+    window.setTimeout(() => flow(value), 100)
   }
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') send()
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "Enter") send()
   }
 
   return (
     <>
       <AnimatePresence>
-        {!isOpen && (
+        {!isOpen ? (
           <motion.button
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            exit={{ scale: 0 }}
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0, opacity: 0 }}
+            transition={{ delay: 2.2 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-24 right-6 z-50 w-12 h-12 rounded-full bg-zinc-800 border border-zinc-600 flex items-center justify-center shadow-lg hover:bg-zinc-700 transition-colors"
+            className="group fixed bottom-[5.8rem] right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-white/12 bg-[#151515] shadow-2xl transition-all hover:-translate-y-0.5 hover:border-white/25 sm:right-6"
+            aria-label="Abrir asistente"
           >
-            <Bot className="w-5 h-5 text-zinc-200" />
+            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#151515] bg-[var(--accent-2)]" />
+            <Bot className="h-5 w-5 text-white/70 transition-colors group-hover:text-white" />
           </motion.button>
-        )}
+        ) : null}
       </AnimatePresence>
 
       <AnimatePresence>
-        {isOpen && (
+        {isOpen ? (
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-6 right-6 z-50 w-72 h-96 bg-zinc-900 border border-zinc-700 rounded-xl flex flex-col shadow-2xl overflow-hidden"
+            className="fixed bottom-5 right-3 z-[70] flex h-[460px] w-[calc(100vw-1.5rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0a0a0a] shadow-2xl sm:right-5"
           >
-            <div className="px-3 py-2 flex justify-between items-center border-b border-zinc-700 bg-zinc-800">
-              <span className="text-zinc-200 text-sm font-medium">Asistente ARAN</span>
-              <button onClick={() => setIsOpen(false)} className="text-zinc-400 hover:text-zinc-200 transition-colors">
-                <X className="w-4 h-4" />
+            <div className="relative flex items-center justify-between overflow-hidden border-b border-white/10 bg-[#101010] px-4 py-3">
+              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--accent-1)_12%,transparent),transparent_55%)]" />
+              <div className="relative flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/8">
+                  <Sparkles className="h-4 w-4 text-[var(--accent-2)]" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold text-white">Asistente ADSAYA</p>
+                  <p className="flex items-center gap-1 text-[9px] text-white/40">
+                    <span className="h-1 w-1 rounded-full bg-green-400" />
+                    En línea
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setIsOpen(false)}
+                className="relative rounded-full p-1.5 text-white/40 transition-colors hover:bg-white/5 hover:text-white"
+                aria-label="Cerrar asistente"
+              >
+                <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex-1 p-3 overflow-y-auto space-y-2">
-              {messages.map(m => (
-                <div key={m.id} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+            <div className="flex-1 space-y-2.5 overflow-y-auto p-3.5">
+              {messages.map((message) => (
+                <div
+                  key={message.id}
+                  className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                >
                   <div
-                    className={`px-3 py-2 rounded-lg text-xs max-w-[85%] whitespace-pre-line ${
-                      m.role === 'user'
-                        ? 'bg-zinc-200 text-zinc-900'
-                        : 'bg-zinc-800 text-zinc-200'
+                    className={`max-w-[86%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
+                      message.role === "user"
+                        ? "rounded-br-md bg-white text-zinc-900"
+                        : "rounded-bl-md border border-white/8 bg-white/[0.055] text-white/75"
                     }`}
                   >
-                    {m.content}
+                    {message.content}
                   </div>
                 </div>
               ))}
-              {isTyping && <div className="text-zinc-500 text-xs">Escribiendo...</div>}
+              {isTyping ? (
+                <div className="flex justify-start">
+                  <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-white/8 bg-white/[0.055] px-3.5 py-3">
+                    {[0, 1, 2].map((dot) => (
+                      <motion.span
+                        key={dot}
+                        animate={{ y: [0, -3, 0], opacity: [0.3, 1, 0.3] }}
+                        transition={{ duration: 0.9, repeat: Infinity, delay: dot * 0.15 }}
+                        className="h-1 w-1 rounded-full bg-white/60"
+                      />
+                    ))}
+                  </div>
+                </div>
+              ) : null}
               <div ref={endRef} />
             </div>
 
-            <div className="p-2 border-t border-zinc-700 flex gap-2">
+            <div className="flex gap-2 border-t border-white/10 p-2.5">
               <input
                 value={input}
-                onChange={e => setInput(e.target.value)}
+                onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleKeyDown}
-                className="flex-1 bg-zinc-800 border border-zinc-600 text-zinc-200 text-xs px-3 py-2 rounded-full placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
-                placeholder="Escribe..."
+                className="min-w-0 flex-1 rounded-full border border-white/10 bg-white/[0.045] px-3.5 py-2 text-xs text-white placeholder:text-white/25 focus:border-white/20 focus:outline-none"
+                placeholder="Escribe tu respuesta..."
               />
               <button
                 onClick={send}
-                className="bg-zinc-200 text-zinc-900 w-8 h-8 rounded-full flex items-center justify-center hover:bg-white transition-colors"
+                className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-white text-black transition-colors hover:bg-[var(--accent-2)]"
+                aria-label="Enviar"
               >
-                <Send className="w-3.5 h-3.5" />
+                <Send className="h-3.5 w-3.5" />
               </button>
             </div>
           </motion.div>
-        )}
+        ) : null}
       </AnimatePresence>
+
     </>
   )
 }
