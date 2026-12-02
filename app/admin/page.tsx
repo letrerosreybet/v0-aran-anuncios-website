@@ -260,7 +260,7 @@ function Panel({
     <section className="overflow-hidden rounded-2xl border border-white/8 bg-[#0c0c0c]">
       <div className="flex items-start justify-between gap-4 border-b border-white/7 px-5 py-4 sm:px-6">
         <div>
-          <h2 className="font-[family-name:var(--font-syne)] text-sm font-semibold text-white/90">
+          <h2 className="font-[family-name:var(--font-display)] text-sm font-semibold text-white/90">
             {title}
           </h2>
           {description ? <p className="mt-1 text-[11px] text-white/35">{description}</p> : null}
@@ -535,7 +535,7 @@ export default function AdminPage() {
             className="rounded-3xl border border-white/10 bg-[#0b0b0b]/90 p-6 shadow-2xl backdrop-blur-xl sm:p-8"
           >
             <div className="mb-6">
-              <h1 className="font-[family-name:var(--font-syne)] text-xl font-semibold text-white">
+              <h1 className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">
                 Iniciar sesión
               </h1>
               <p className="mt-1 text-xs text-white/35">
@@ -724,10 +724,10 @@ export default function AdminPage() {
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-[family-name:var(--font-space)] text-[9px] uppercase tracking-[0.28em] text-[var(--accent-2)]/65">
+              <p className="font-[family-name:var(--font-sans)] text-[9px] uppercase tracking-[0.28em] text-[var(--accent-2)]/65">
                 Administración
               </p>
-              <h1 className="mt-2 font-[family-name:var(--font-syne)] text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              <h1 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 {tabMeta.label}
               </h1>
               <p className="mt-1.5 max-w-2xl text-xs text-white/35">{tabMeta.description}</p>
@@ -1054,7 +1054,7 @@ export default function AdminPage() {
                         className="rounded-2xl border border-white/8 bg-[#080808] p-4"
                       >
                         <div className="mb-4 flex items-center justify-between">
-                          <span className="font-[family-name:var(--font-syne)] text-[10px] uppercase tracking-wider text-white/28">
+                          <span className="font-[family-name:var(--font-display)] text-[10px] uppercase tracking-wider text-white/28">
                             Servicio {String(index + 1).padStart(2, "0")}
                           </span>
                           <div className="flex items-center gap-1">
@@ -1172,7 +1172,7 @@ export default function AdminPage() {
                         className="rounded-2xl border border-white/8 bg-[#080808] p-4"
                       >
                         <div className="mb-3 flex items-center justify-between">
-                          <span className="font-[family-name:var(--font-syne)] text-[10px] uppercase tracking-wider text-white/28">
+                          <span className="font-[family-name:var(--font-display)] text-[10px] uppercase tracking-wider text-white/28">
                             Proyecto {String(index + 1).padStart(2, "0")}
                           </span>
                           <div className="flex items-center gap-1">
@@ -1281,7 +1281,7 @@ export default function AdminPage() {
                     {data.pricing.map((plan, index) => (
                       <div key={plan.id} className="rounded-2xl border border-white/8 bg-[#080808] p-4">
                         <div className="mb-3 flex items-center justify-between">
-                          <span className="font-[family-name:var(--font-syne)] text-[10px] uppercase tracking-wider text-white/28">
+                          <span className="font-[family-name:var(--font-display)] text-[10px] uppercase tracking-wider text-white/28">
                             Plan {String(index + 1).padStart(2, "0")}
                           </span>
                           <div className="flex items-center gap-1">
@@ -1386,7 +1386,7 @@ export default function AdminPage() {
                         className="rounded-2xl border border-white/8 bg-[#080808] p-4"
                       >
                         <div className="mb-3 flex items-center justify-between">
-                          <span className="font-[family-name:var(--font-syne)] text-[10px] uppercase tracking-wider text-white/28">
+                          <span className="font-[family-name:var(--font-display)] text-[10px] uppercase tracking-wider text-white/28">
                             Testimonio {String(index + 1).padStart(2, "0")}
                           </span>
                           <button
@@ -1946,21 +1946,21 @@ export default function AdminPage() {
                     <div className="grid gap-3 sm:grid-cols-3">
                       <div className="rounded-xl border border-white/8 bg-[#080808] p-4">
                         <ImageIcon className="h-4 w-4 text-white/30" />
-                        <p className="mt-2 font-[family-name:var(--font-syne)] text-xl font-bold text-white">
+                        <p className="mt-2 font-[family-name:var(--font-display)] text-xl font-bold text-white">
                           {data.portfolio.length}
                         </p>
                         <p className="text-[10px] text-white/30">Proyectos</p>
                       </div>
                       <div className="rounded-xl border border-white/8 bg-[#080808] p-4">
                         <FileText className="h-4 w-4 text-white/30" />
-                        <p className="mt-2 font-[family-name:var(--font-syne)] text-xl font-bold text-white">
+                        <p className="mt-2 font-[family-name:var(--font-display)] text-xl font-bold text-white">
                           {data.services.length}
                         </p>
                         <p className="text-[10px] text-white/30">Servicios</p>
                       </div>
                       <div className="rounded-xl border border-white/8 bg-[#080808] p-4">
                         <MessageSquare className="h-4 w-4 text-white/30" />
-                        <p className="mt-2 font-[family-name:var(--font-syne)] text-xl font-bold text-white">
+                        <p className="mt-2 font-[family-name:var(--font-display)] text-xl font-bold text-white">
                           {messages.length}
                         </p>
                         <p className="text-[10px] text-white/30">Mensajes</p>

@@ -19,7 +19,6 @@ import {
   Zap,
 } from "lucide-react"
 import { useSiteData } from "@/components/providers/site-data-provider"
-import { AnimatedBackground } from "@/components/ui/animated-background"
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 34 },
@@ -75,14 +74,13 @@ export function Hero() {
       className="relative flex min-h-screen items-center overflow-hidden bg-[#050505] pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-32"
     >
       <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_-15%,rgba(255,255,255,0.055),transparent)]" />
-        <div className="absolute inset-0 bg-grid opacity-[0.45]" />
-        <div className="absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-[var(--accent-1)] opacity-[0.07] blur-[130px]" />
-        <div className="absolute -right-28 top-1/3 h-[420px] w-[420px] rounded-full bg-[var(--accent-2)] opacity-[0.06] blur-[140px]" />
-        <div className="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-[var(--accent-3)] opacity-[0.05] blur-[120px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_-15%,rgba(255,255,255,0.035),transparent)]" />
+        <div className="absolute inset-0 bg-grid opacity-[0.2]" />
+        <div className="absolute -left-28 top-1/5 h-72 w-72 rounded-full bg-[var(--accent-1)] opacity-[0.04] blur-[80px]" />
+        <div className="absolute -right-24 top-2/5 h-[360px] w-[360px] rounded-full bg-[var(--accent-2)] opacity-[0.035] blur-[90px]" />
+        <div className="absolute bottom-0 left-2/5 h-64 w-64 rounded-full bg-[var(--accent-3)] opacity-[0.03] blur-[70px]" />
       </div>
 
-      {data.effects.enabled ? <AnimatedBackground /> : null}
       {data.effects.enabled && data.effects.spotlight ? (
         <motion.div
           className="pointer-events-none absolute inset-0 z-[1]"
@@ -121,7 +119,7 @@ export function Hero() {
 
             <motion.div variants={fadeInUp} className="mb-4 flex items-center justify-center gap-3 lg:justify-start">
               <span className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--accent-2)]" />
-              <span className="font-[family-name:var(--font-space)] text-xs uppercase tracking-[0.3em] text-white/45">
+              <span className="font-[family-name:var(--font-sans)] text-xs uppercase tracking-[0.3em] text-white/45">
                 {data.hero.kicker}
               </span>
               <span className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--accent-2)] lg:hidden" />
@@ -129,14 +127,14 @@ export function Hero() {
 
             <motion.h1
               variants={fadeInUp}
-              className="font-[family-name:var(--font-syne)] text-4xl font-extrabold leading-[1.03] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.35rem] xl:text-6xl"
+              className="font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.05] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.2rem] xl:text-6xl"
             >
               {data.hero.title}
             </motion.h1>
 
             <motion.p
               variants={fadeInUp}
-              className="mx-auto mt-6 max-w-xl font-[family-name:var(--font-space)] text-[15px] font-light leading-relaxed text-white/52 sm:text-base lg:mx-0"
+              className="mx-auto mt-6 max-w-xl font-[family-name:var(--font-sans)] text-[15px] font-light leading-relaxed text-white/52 sm:text-base lg:mx-0"
             >
               {data.hero.subtitle}
             </motion.p>
@@ -207,11 +205,7 @@ export function Hero() {
             <div className="absolute -inset-8 rounded-[3rem] bg-[radial-gradient(ellipse,var(--accent-1),transparent_62%)] opacity-[0.12] blur-3xl" />
             <div className="relative h-[500px]">
               {primaryImage ? (
-                <motion.div
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute left-4 top-4 w-[68%] rotate-[-4deg] overflow-hidden rounded-[1.75rem] border border-white/12 bg-[#101010] p-1.5 shadow-2xl shadow-black/60"
-                >
+                <div className="absolute left-4 top-4 w-[68%] rotate-[-4deg] overflow-hidden rounded-[1.75rem] border border-white/12 bg-[#101010] p-1.5 shadow-2xl shadow-black/60">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[1.35rem]">
                     <Image
                       src={primaryImage.image}
@@ -223,15 +217,11 @@ export function Hero() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
                   </div>
-                </motion.div>
+                </div>
               ) : null}
 
               {secondaryImage ? (
-                <motion.div
-                  animate={{ y: [0, 12, 0] }}
-                  transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
-                  className="absolute bottom-8 right-0 w-[54%] rotate-[5deg] overflow-hidden rounded-[1.5rem] border border-white/12 bg-[#101010] p-1.5 shadow-2xl shadow-black/60"
-                >
+                <div className="absolute bottom-8 right-0 w-[54%] rotate-[5deg] overflow-hidden rounded-[1.5rem] border border-white/12 bg-[#101010] p-1.5 shadow-2xl shadow-black/60">
                   <div className="relative aspect-square overflow-hidden rounded-[1.1rem]">
                     <Image
                       src={secondaryImage.image}
@@ -241,15 +231,11 @@ export function Hero() {
                       className="object-cover"
                     />
                   </div>
-                </motion.div>
+                </div>
               ) : null}
 
               {tertiaryImage ? (
-                <motion.div
-                  animate={{ y: [0, -7, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.1 }}
-                  className="absolute right-5 top-0 w-[31%] rotate-[8deg] overflow-hidden rounded-2xl border border-white/10 bg-[#101010] p-1 shadow-xl shadow-black/50"
-                >
+                <div className="absolute right-5 top-0 w-[31%] rotate-[8deg] overflow-hidden rounded-2xl border border-white/10 bg-[#101010] p-1 shadow-xl shadow-black/50">
                   <div className="relative aspect-square overflow-hidden rounded-xl">
                     <Image
                       src={tertiaryImage.image}
@@ -259,14 +245,10 @@ export function Hero() {
                       className="object-cover"
                     />
                   </div>
-                </motion.div>
+                </div>
               ) : null}
 
-              <motion.div
-                animate={{ y: [0, 8, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -left-3 bottom-14 flex items-center gap-3 rounded-2xl border border-white/12 bg-[#0b0b0b]/90 px-4 py-3 shadow-2xl backdrop-blur-xl"
-              >
+              <div className="absolute -left-3 bottom-14 flex items-center gap-3 rounded-2xl border border-white/12 bg-[#0b0b0b]/90 px-4 py-3 shadow-sm backdrop-blur-sm">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-2)]/12 text-[var(--accent-2)]">
                   <Wand2 className="h-4.5 w-4.5" />
                 </span>
@@ -274,18 +256,14 @@ export function Hero() {
                   <p className="text-xs font-semibold text-white">Diseño a medida</p>
                   <p className="text-[10px] text-white/40">Render previo incluido</p>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 0.9 }}
-                className="absolute -right-2 top-1/2 flex items-center gap-2 rounded-full border border-white/12 bg-[#0b0b0b]/90 px-3.5 py-2 shadow-xl backdrop-blur-xl"
-              >
+              <div className="absolute -right-2 top-1/2 flex items-center gap-2 rounded-full border border-white/12 bg-[#0b0b0b]/90 px-3.5 py-2 shadow-sm backdrop-blur-sm">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--accent-1)]/15">
                   <Zap className="h-3 w-3 text-[var(--accent-1)]" />
                 </span>
                 <span className="text-[10px] font-medium text-white/70">LED 24/7</span>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
         </div>

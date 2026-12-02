@@ -36,10 +36,10 @@ export function Footer() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 border-b border-white/10 py-10 md:flex-row md:items-center">
           <div>
-            <p className="font-[family-name:var(--font-space)] text-xs uppercase tracking-[0.24em] text-white/40">
+            <p className="font-[family-name:var(--font-sans)] text-xs uppercase tracking-[0.24em] text-white/40">
               ¿Listo para destacar?
             </p>
-            <h2 className="mt-2 font-[family-name:var(--font-syne)] text-2xl font-semibold text-white sm:text-3xl">
+            <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-white sm:text-3xl">
               Hagamos que tu marca brille.
             </h2>
           </div>
@@ -66,7 +66,7 @@ export function Footer() {
                 className="h-11 w-auto object-contain drop-shadow-[0_0_16px_rgba(255,255,255,0.12)]"
               />
             </Link>
-            <p className="mt-4 max-w-xs font-[family-name:var(--font-space)] text-sm leading-relaxed text-white/48">
+            <p className="mt-4 max-w-xs font-[family-name:var(--font-sans)] text-sm leading-relaxed text-white/48">
               {data.brand.description}
             </p>
 
@@ -104,7 +104,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-[family-name:var(--font-syne)] text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
+            <h4 className="font-[family-name:var(--font-display)] text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
               Servicios
             </h4>
             <ul className="mt-5 space-y-3">
@@ -123,7 +123,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-[family-name:var(--font-syne)] text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
+            <h4 className="font-[family-name:var(--font-display)] text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
               Contacto
             </h4>
             <ul className="mt-5 space-y-4">
@@ -164,7 +164,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-[family-name:var(--font-syne)] text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
+            <h4 className="font-[family-name:var(--font-display)] text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
               Horarios
             </h4>
             <ul className="mt-5 space-y-3">

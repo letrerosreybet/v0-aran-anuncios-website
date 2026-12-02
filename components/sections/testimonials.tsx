@@ -50,10 +50,10 @@ export function Testimonials() {
           transition={{ duration: 0.6 }}
           className="mx-auto mb-12 max-w-3xl text-center"
         >
-          <span className="font-[family-name:var(--font-space)] text-[10px] uppercase tracking-[0.3em] text-[var(--accent-2)]/80">
+          <span className="font-[family-name:var(--font-sans)] text-[10px] uppercase tracking-[0.3em] text-[var(--accent-2)]/80">
             {data.sections.testimonials.eyebrow}
           </span>
-          <h2 className="mt-4 font-[family-name:var(--font-syne)] text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {data.sections.testimonials.title}
           </h2>
         </motion.div>
@@ -85,19 +85,19 @@ export function Testimonials() {
                   ))}
                 </div>
 
-                <blockquote className="max-w-3xl font-[family-name:var(--font-space)] text-lg leading-relaxed text-white/85 sm:text-xl lg:text-2xl">
+                <blockquote className="max-w-3xl font-[family-name:var(--font-sans)] text-lg leading-relaxed text-white/85 sm:text-xl lg:text-2xl">
                   &ldquo;{active.quote}&rdquo;
                 </blockquote>
 
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-5">
                   <div className="flex items-center gap-3.5">
                     <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-white/12 to-white/[0.03]">
-                      <span className="font-[family-name:var(--font-syne)] text-sm font-bold text-white">
+                      <span className="font-[family-name:var(--font-display)] text-sm font-bold text-white">
                         {active.author.charAt(0)}
                       </span>
                     </div>
                     <div>
-                      <p className="font-[family-name:var(--font-syne)] text-sm font-semibold text-white">
+                      <p className="font-[family-name:var(--font-display)] text-sm font-semibold text-white">
                         {active.author}
                       </p>
                       <span className="text-xs text-white/42">{active.type}</span>

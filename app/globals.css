@@ -67,8 +67,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-space), "Space Grotesk", system-ui, sans-serif;
-  --font-display: var(--font-syne), "Syne", system-ui, sans-serif;
+  --font-sans: var(--font-sans), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-display), "Playfair Display", serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -143,33 +143,33 @@
 
 @layer utilities {
   .glass {
-    background: rgba(16, 16, 16, 0.76);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(16, 16, 16, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   .glass-strong {
-    background: rgba(6, 6, 6, 0.9);
-    backdrop-filter: blur(26px);
-    -webkit-backdrop-filter: blur(26px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(6, 6, 6, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .text-brand-gradient {
     background: linear-gradient(
       100deg,
       var(--brand-white) 0%,
-      var(--brand-yellow) 30%,
-      var(--brand-pink) 58%,
-      var(--brand-red) 82%,
+      var(--brand-yellow) 25%,
+      var(--brand-pink) 50%,
+      var(--brand-red) 75%,
       var(--brand-white) 100%
     );
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: brand-pan 8s linear infinite;
+    animation: brand-pan 14s linear infinite;
   }
 
   .text-gradient {
@@ -239,28 +239,28 @@
   }
 
   .animate-float {
-    animation: float 7s ease-in-out infinite;
+    animation: float 10s ease-in-out infinite;
   }
 
   .animate-float-slow {
-    animation: float 11s ease-in-out infinite;
+    animation: float 16s ease-in-out infinite;
   }
 
   .animate-glow {
-    animation: glow 4s ease-in-out infinite;
+    animation: glow 7s ease-in-out infinite;
   }
 
   .animate-marquee {
-    animation: marquee 26s linear infinite;
+    animation: marquee 40s linear infinite;
   }
 
   .animate-shimmer {
     background-size: 220% 100%;
-    animation: shimmer 3.2s ease-in-out infinite;
+    animation: shimmer 5s ease-in-out infinite;
   }
 
   .animate-brand-pan {
-    animation: brand-pan 8s linear infinite;
+    animation: brand-pan 14s linear infinite;
   }
 
   .reveal-up {
@@ -283,19 +283,19 @@
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -12px, 0);
+    transform: translate3d(0, -6px, 0);
   }
 }
 
 @keyframes glow {
   0%,
   100% {
-    opacity: 0.4;
-    filter: blur(34px);
+    opacity: 0.3;
+    filter: blur(24px);
   }
   50% {
-    opacity: 0.85;
-    filter: blur(52px);
+    opacity: 0.6;
+    filter: blur(36px);
   }
 }
 

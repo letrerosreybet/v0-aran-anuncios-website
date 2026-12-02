@@ -68,13 +68,13 @@ export function Process() {
           transition={{ duration: 0.6 }}
           className="mx-auto mb-16 max-w-3xl text-center"
         >
-          <span className="font-[family-name:var(--font-space)] text-[10px] uppercase tracking-[0.3em] text-[var(--accent-2)]/80">
+          <span className="font-[family-name:var(--font-sans)] text-[10px] uppercase tracking-[0.3em] text-[var(--accent-2)]/80">
             {section.eyebrow}
           </span>
-          <h2 className="mt-4 font-[family-name:var(--font-syne)] text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {section.title}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl font-[family-name:var(--font-space)] text-sm leading-relaxed text-white/48 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl font-[family-name:var(--font-sans)] text-sm leading-relaxed text-white/48 sm:text-base">
             {section.description}
           </p>
         </motion.div>
@@ -95,19 +95,19 @@ export function Process() {
                 <div className="relative mx-auto mb-6 flex h-16 w-16 items-center justify-center">
                   <span className="absolute inset-0 rounded-full border border-white/12 bg-[#111] transition-colors group-hover:border-[var(--accent-2)]/30" />
                   <span className="absolute inset-2 rounded-full border border-white/5" />
-                  <span className="relative font-[family-name:var(--font-syne)] text-lg font-bold text-white">
+                  <span className="relative font-[family-name:var(--font-display)] text-lg font-bold text-white">
                     {step.number}
                   </span>
                 </div>
 
                 <step.icon className="mx-auto mb-4 h-5 w-5 text-[var(--accent-2)]/70 transition-colors group-hover:text-[var(--accent-2)]" />
-                <h3 className="font-[family-name:var(--font-syne)] text-base font-semibold text-white">
+                <h3 className="font-[family-name:var(--font-display)] text-base font-semibold text-white">
                   {step.title}
                 </h3>
                 <span className="mt-1 block text-[9px] uppercase tracking-[0.2em] text-white/28">
                   {step.subtitle}
                 </span>
-                <p className="mt-3 font-[family-name:var(--font-space)] text-xs leading-relaxed text-white/42">
+                <p className="mt-3 font-[family-name:var(--font-sans)] text-xs leading-relaxed text-white/42">
                   {step.description}
                 </p>
               </motion.div>

@@ -94,13 +94,13 @@ Proyecto: ${formState.message}`
           transition={{ duration: 0.6 }}
           className="mx-auto mb-14 max-w-3xl text-center lg:mb-16"
         >
-          <span className="font-[family-name:var(--font-space)] text-[10px] uppercase tracking-[0.3em] text-[var(--accent-2)]/80">
+          <span className="font-[family-name:var(--font-sans)] text-[10px] uppercase tracking-[0.3em] text-[var(--accent-2)]/80">
             {section.eyebrow}
           </span>
-          <h2 className="mt-4 font-[family-name:var(--font-syne)] text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {section.title}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl font-[family-name:var(--font-space)] text-sm leading-relaxed text-white/48 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl font-[family-name:var(--font-sans)] text-sm leading-relaxed text-white/48 sm:text-base">
             {section.description}
           </p>
         </motion.div>
@@ -196,7 +196,7 @@ Proyecto: ${formState.message}`
                   <div className="flex h-16 w-16 items-center justify-center rounded-full border border-green-500/20 bg-green-500/10">
                     <CheckCircle className="h-8 w-8 text-green-400" />
                   </div>
-                  <h3 className="mt-5 font-[family-name:var(--font-syne)] text-2xl font-semibold text-white">
+                  <h3 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-semibold text-white">
                     Consulta registrada
                   </h3>
                   <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/48">

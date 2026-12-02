@@ -37,19 +37,19 @@ export function WhyUs() {
           >
             <motion.span
               variants={fadeInUp}
-              className="font-[family-name:var(--font-space)] text-[10px] uppercase tracking-[0.3em] text-[var(--accent-2)]/80"
+              className="font-[family-name:var(--font-sans)] text-[10px] uppercase tracking-[0.3em] text-[var(--accent-2)]/80"
             >
               {section.eyebrow}
             </motion.span>
             <motion.h2
               variants={fadeInUp}
-              className="mt-4 font-[family-name:var(--font-syne)] text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
+              className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
             >
               {section.title}
             </motion.h2>
             <motion.p
               variants={fadeInUp}
-              className="mt-4 max-w-lg font-[family-name:var(--font-space)] text-sm leading-relaxed text-white/48 sm:text-base"
+              className="mt-4 max-w-lg font-[family-name:var(--font-sans)] text-sm leading-relaxed text-white/48 sm:text-base"
             >
               {section.intro}
             </motion.p>
@@ -61,10 +61,10 @@ export function WhyUs() {
                     <Check className="h-3 w-3 text-[var(--accent-2)]" />
                   </div>
                   <div>
-                    <h4 className="font-[family-name:var(--font-syne)] text-sm font-semibold text-white">
+                    <h4 className="font-[family-name:var(--font-display)] text-sm font-semibold text-white">
                       {advantage.title}
                     </h4>
-                    <p className="mt-1 font-[family-name:var(--font-space)] text-xs leading-relaxed text-white/40">
+                    <p className="mt-1 font-[family-name:var(--font-sans)] text-xs leading-relaxed text-white/40">
                       {advantage.description}
                     </p>
                   </div>
@@ -124,18 +124,18 @@ export function WhyUs() {
                   </div>
                 </div>
 
-                <blockquote className="mt-5 font-[family-name:var(--font-space)] text-lg font-medium leading-relaxed text-white/85 sm:text-xl">
+                <blockquote className="mt-5 font-[family-name:var(--font-sans)] text-lg font-medium leading-relaxed text-white/85 sm:text-xl">
                   &ldquo;{section.quote}&rdquo;
                 </blockquote>
 
                 <div className="mt-6 flex items-center gap-3.5">
                   <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-white/12 to-white/[0.03]">
-                    <span className="font-[family-name:var(--font-syne)] text-sm font-bold text-white">
+                    <span className="font-[family-name:var(--font-display)] text-sm font-bold text-white">
                       {section.quoteAuthor.charAt(0)}
                     </span>
                   </div>
                   <div>
-                    <p className="font-[family-name:var(--font-syne)] text-sm font-semibold text-white">
+                    <p className="font-[family-name:var(--font-display)] text-sm font-semibold text-white">
                       {section.quoteAuthor}
                     </p>
                     <p className="text-xs text-white/40">{section.quoteRole}</p>

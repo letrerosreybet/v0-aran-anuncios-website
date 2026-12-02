@@ -1,22 +1,22 @@
 import type { Metadata, Viewport } from "next"
-import { Space_Grotesk, Syne } from "next/font/google"
+import { Playfair_Display, Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { SiteDataProvider } from "@/components/providers/site-data-provider"
 import { defaultSiteData } from "@/lib/site-data"
 import "./globals.css"
 
-const spaceGrotesk = Space_Grotesk({
+const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-space",
+  variable: "--font-display",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "600", "700", "900"],
 })
 
-const syne = Syne({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-syne",
+  variable: "--font-sans",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["300", "400", "500", "600"],
 })
 
 const siteName = `${defaultSiteData.brand.name} | Anuncios Luminosos en Reynosa`
@@ -84,7 +84,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${spaceGrotesk.variable} ${syne.variable} bg-[#050505]`}
+      className={`${inter.variable} ${playfairDisplay.variable} bg-[#050505]`}
       data-scroll-behavior="smooth"
     >
       <head>

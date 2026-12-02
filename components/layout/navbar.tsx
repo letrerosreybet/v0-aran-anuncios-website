@@ -76,7 +76,7 @@ export function Navbar() {
                 />
               </span>
               <span className="hidden flex-col border-l border-white/15 pl-3 sm:flex">
-                <span className="font-[family-name:var(--font-space)] text-[9px] uppercase tracking-[0.28em] text-white/40">
+                <span className="font-[family-name:var(--font-sans)] text-[9px] uppercase tracking-[0.28em] text-white/40">
                   {data.brand.tagline}
                 </span>
                 <span className="flex items-center gap-1.5 text-[10px] text-white/60">
@@ -91,7 +91,7 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="group relative py-2 font-[family-name:var(--font-space)] text-[13px] text-white/62 transition-colors hover:text-white"
+                  className="group relative py-2 font-[family-name:var(--font-sans)] text-[13px] text-white/62 transition-colors hover:text-white"
                 >
                   {link.label}
                   <span className="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-[var(--accent-2)] to-[var(--accent-1)] transition-all duration-300 group-hover:w-full" />
@@ -185,7 +185,7 @@ export function Navbar() {
                       className="flex items-center justify-between border-b border-white/8 py-4 text-2xl font-medium text-white/80 transition-colors hover:text-white"
                     >
                       <span>{link.label}</span>
-                      <span className="font-[family-name:var(--font-space)] text-xs text-white/25">
+                      <span className="font-[family-name:var(--font-sans)] text-xs text-white/25">
                         0{index + 1}
                       </span>
                     </Link>

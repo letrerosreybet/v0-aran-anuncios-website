@@ -89,13 +89,13 @@ export function Portfolio() {
           transition={{ duration: 0.6 }}
           className="mx-auto mb-12 max-w-3xl text-center"
         >
-          <span className="font-[family-name:var(--font-space)] text-[10px] uppercase tracking-[0.3em] text-[var(--accent-2)]/80">
+          <span className="font-[family-name:var(--font-sans)] text-[10px] uppercase tracking-[0.3em] text-[var(--accent-2)]/80">
             {section.eyebrow}
           </span>
-          <h2 className="mt-4 font-[family-name:var(--font-syne)] text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {section.title}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl font-[family-name:var(--font-space)] text-sm leading-relaxed text-white/48 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl font-[family-name:var(--font-sans)] text-sm leading-relaxed text-white/48 sm:text-base">
             {section.description}
           </p>
         </motion.div>
@@ -187,7 +187,7 @@ export function Portfolio() {
 
                     <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                       <h3
-                        className={`font-[family-name:var(--font-syne)] font-semibold text-white ${
+                        className={`font-[family-name:var(--font-display)] font-semibold text-white ${
                           index === 0 ? "text-lg sm:text-2xl" : "text-base"
                         }`}
                       >
@@ -277,7 +277,7 @@ export function Portfolio() {
                   <span className="inline-block rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] uppercase tracking-wider text-white/55">
                     {selectedImage.type}
                   </span>
-                  <h3 className="mt-2 font-[family-name:var(--font-syne)] text-xl font-semibold text-white">
+                  <h3 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold text-white">
                     {selectedImage.name}
                   </h3>
                   <p className="mt-1 max-w-2xl text-sm text-white/45">
@@ -290,7 +290,7 @@ export function Portfolio() {
                     <ArrowRight className="h-3.5 w-3.5" />
                     Navegar
                   </span>
-                  <span className="font-[family-name:var(--font-space)]">
+                  <span className="font-[family-name:var(--font-sans)]">
                     {String(selectedIndex + 1).padStart(2, "0")} /{" "}
                     {String(filteredItems.length).padStart(2, "0")}
                   </span>

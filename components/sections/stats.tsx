@@ -19,7 +19,7 @@ function StatItem({
 
   return (
     <div ref={elementRef} className="group relative px-3 py-7 text-center sm:px-4">
-      <div className="font-[family-name:var(--font-syne)] text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+      <div className="font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
         {count}
         <span className="text-[var(--accent-2)]">{suffix}</span>
       </div>

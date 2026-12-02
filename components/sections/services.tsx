@@ -52,13 +52,13 @@ export function Services() {
           transition={{ duration: 0.6 }}
           className="mx-auto mb-14 max-w-3xl text-center lg:mb-16"
         >
-          <span className="font-[family-name:var(--font-space)] text-[10px] uppercase tracking-[0.3em] text-[var(--accent-2)]/80">
+          <span className="font-[family-name:var(--font-sans)] text-[10px] uppercase tracking-[0.3em] text-[var(--accent-2)]/80">
             {section.eyebrow}
           </span>
-          <h2 className="mt-4 font-[family-name:var(--font-syne)] text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {section.title}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl font-[family-name:var(--font-space)] text-sm leading-relaxed text-white/48 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl font-[family-name:var(--font-sans)] text-sm leading-relaxed text-white/48 sm:text-base">
             {section.description}
           </p>
         </motion.div>
@@ -85,16 +85,16 @@ export function Services() {
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.045] transition-all duration-300 group-hover:border-[var(--accent-2)]/25 group-hover:bg-[var(--accent-2)]/[0.07]">
                     <Icon className="h-5.5 w-5.5 text-white/80 transition-colors group-hover:text-[var(--accent-2)]" />
                   </div>
-                  <span className="font-[family-name:var(--font-syne)] text-[10px] tracking-[0.2em] text-white/20">
+                  <span className="font-[family-name:var(--font-display)] text-[10px] tracking-[0.2em] text-white/20">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
 
-                <h3 className="font-[family-name:var(--font-syne)] text-lg font-semibold text-white">
+                <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-white">
                   {service.title}
                 </h3>
                 <div className="my-4 h-px w-8 bg-gradient-to-r from-[var(--accent-2)]/60 to-transparent transition-all duration-300 group-hover:w-16" />
-                <p className="font-[family-name:var(--font-space)] text-[13.5px] leading-relaxed text-white/45">
+                <p className="font-[family-name:var(--font-sans)] text-[13.5px] leading-relaxed text-white/45">
                   {service.description}
                 </p>
 
